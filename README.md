@@ -43,6 +43,17 @@ The first thing that is needed at this point is setting up the connection inform
 - APIKey
 - Region
 
+The region is the data center where your tenant is hosted. In the portal, go to **Settings > Tenant Settings > Data > API Keys** to find the API prefix for your tenant, then use the matching region:
+
+| Region   | Data center          | API prefix |
+| -------- | -------------------- | ---------- |
+| `EU`     | Europe (Netherlands) | `dc1api`   |
+| `US`     | US East              | `dc2api`   |
+| `UK`     | UK                   | `dc3api`   |
+| `DE`     | Europe (Germany)     | `dc4api`   |
+| `USWest` | US West              | `dc5api`   |
+| `Asia`   | Asia                 | `dc6api`   |
+
 You are able add the **UserMail** param if you want the audit logs to reflect which user has approved/denied a request.
 
 ```powershell

@@ -9,7 +9,8 @@
       The API key that will be used for authentication
 
     .PARAMETER Region
-      The region from where you are connecting to Admin by Request (Either US or EU)
+      The region (data center) where your Admin by Request tenant is hosted: EU (Netherlands), US (US East), UK, DE (Germany), USWest or Asia
+      The portal shows the API prefix (dc1api to dc6api) for your tenant under Settings > Tenant Settings > Data > API Keys
 
     .PARAMETER UserMail
       The e-mail address for a known user in the Admin by Request portal. If not a match this will be ignored
@@ -32,7 +33,7 @@ Function Set-ABRConnection
     $APIKey,
 
     [Parameter(Mandatory = $true, ValueFromPipelineByPropertyName = $true, Position = 1)]
-    [ValidateSet('EU', 'US')]
+    [ValidateSet('EU', 'US', 'UK', 'DE', 'USWest', 'Asia')]
     [string]
     $Region,
 
@@ -58,6 +59,30 @@ Function Set-ABRConnection
       'EU'
       {
         $URL = 'https://dc1api.adminbyrequest.com'
+        Break
+      }
+
+      'UK'
+      {
+        $URL = 'https://dc3api.adminbyrequest.com'
+        Break
+      }
+
+      'DE'
+      {
+        $URL = 'https://dc4api.adminbyrequest.com'
+        Break
+      }
+
+      'USWest'
+      {
+        $URL = 'https://dc5api.adminbyrequest.com'
+        Break
+      }
+
+      'Asia'
+      {
+        $URL = 'https://dc6api.adminbyrequest.com'
         Break
       }
 
