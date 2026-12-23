@@ -97,6 +97,10 @@ Function Set-ABRConnection
     $Script:ABR_API_URL = $URL
     $Script:ABR_API_User = $UserMail
 
-    Get-Variable -Scope Script -Name 'ABR*' | ForEach-Object { Write-Verbose -Message ('{0} => {1}' -f $_.Name, $_.Value) }
+    # Never show the API key in the verbose output
+    Get-Variable -Scope Script -Name 'ABR*' | ForEach-Object {
+      $Value = If ($_.Name -eq 'ABR_API_Key') { '********' } Else { $_.Value }
+      Write-Verbose -Message ('{0} => {1}' -f $_.Name, $Value)
+    }
   }
 }
