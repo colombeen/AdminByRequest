@@ -10,7 +10,7 @@
   RootModule           = 'AdminByRequest.psm1'
 
   # Version number of this module.
-  ModuleVersion        = '1.3.2'
+  ModuleVersion        = '1.4.0'
 
   # Supported PSEditions
   CompatiblePSEditions = @('Desktop', 'Core')
@@ -119,6 +119,13 @@
 
       # ReleaseNotes of this module
       ReleaseNotes = '
+v1.4.0 - Add support for all data centers
+    - Add regions UK, EU-DE, US-West and AS
+    - Rename region EU to EU-NL and US to US-East (the old names are still accepted)
+    - Update function Add-ABRConfig
+    - Update function Set-ABRConfig
+    - Update function Set-ABRConnection
+
 v1.3.2 - Update event code list
     - Update the list with event codes and text
 
