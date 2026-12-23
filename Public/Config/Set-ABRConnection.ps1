@@ -9,19 +9,20 @@
       The API key that will be used for authentication
 
     .PARAMETER Region
-      The region (data center) where your Admin by Request tenant is hosted: EU (Netherlands), US (US East), UK, DE (Germany), USWest or Asia
+      The region (data center) where your Admin by Request tenant is hosted: EU-NL (Netherlands), US-East, UK, EU-DE (Germany), US-West or AS (Asia)
+      The older names EU (same as EU-NL) and US (same as US-East) are still accepted
       The portal shows the API prefix (dc1api to dc6api) for your tenant under Settings > Tenant Settings > Data > API Keys
 
     .PARAMETER UserMail
       The e-mail address for a known user in the Admin by Request portal. If not a match this will be ignored
 
     .EXAMPLE
-      PS C:\> Set-ABRConnection -APIKey '01234A56-7890-1B23-CDEF-4567890GH12I' -Region EU
-      Set the API key from the portal and set the region to europe
+      PS C:\> Set-ABRConnection -APIKey '01234A56-7890-1B23-CDEF-4567890GH12I' -Region EU-NL
+      Set the API key from the portal and set the region to Europe (Netherlands)
 
     .EXAMPLE
-      PS C:\> Set-ABRConnection -APIKey '01234A56-7890-1B23-CDEF-4567890GH12I' -Region US -UserMail 'John.Doe@company.tld'
-      Set the API key and usermail from the portal and set the region to the US
+      PS C:\> Set-ABRConnection -APIKey '01234A56-7890-1B23-CDEF-4567890GH12I' -Region US-East -UserMail 'John.Doe@company.tld'
+      Set the API key and usermail from the portal and set the region to US East
 #>
 Function Set-ABRConnection
 {
@@ -33,7 +34,7 @@ Function Set-ABRConnection
     $APIKey,
 
     [Parameter(Mandatory = $true, ValueFromPipelineByPropertyName = $true, Position = 1)]
-    [ValidateSet('EU', 'US', 'UK', 'DE', 'USWest', 'Asia')]
+    [ValidateSet('EU-NL', 'US-East', 'UK', 'EU-DE', 'US-West', 'AS', 'EU', 'US')]
     [string]
     $Region,
 
@@ -50,13 +51,13 @@ Function Set-ABRConnection
 
     Switch ($Region)
     {
-      'US'
+      { $_ -in 'US-East', 'US' }
       {
         $URL = 'https://dc2api.adminbyrequest.com'
         Break
       }
 
-      'EU'
+      { $_ -in 'EU-NL', 'EU' }
       {
         $URL = 'https://dc1api.adminbyrequest.com'
         Break
@@ -68,19 +69,19 @@ Function Set-ABRConnection
         Break
       }
 
-      'DE'
+      'EU-DE'
       {
         $URL = 'https://dc4api.adminbyrequest.com'
         Break
       }
 
-      'USWest'
+      'US-West'
       {
         $URL = 'https://dc5api.adminbyrequest.com'
         Break
       }
 
-      'Asia'
+      'AS'
       {
         $URL = 'https://dc6api.adminbyrequest.com'
         Break

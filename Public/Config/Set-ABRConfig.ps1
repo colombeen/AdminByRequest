@@ -15,7 +15,8 @@
       The API key that will be used for authentication
 
     .PARAMETER Region
-      The region (data center) where your Admin by Request tenant is hosted: EU (Netherlands), US (US East), UK, DE (Germany), USWest or Asia
+      The region (data center) where your Admin by Request tenant is hosted: EU-NL (Netherlands), US-East, UK, EU-DE (Germany), US-West or AS (Asia)
+      The older names EU (same as EU-NL) and US (same as US-East) are still accepted
       The portal shows the API prefix (dc1api to dc6api) for your tenant under Settings > Tenant Settings > Data > API Keys
 
     .PARAMETER UserMail
@@ -29,8 +30,8 @@
       Update the config information for 'Company' and rename it to 'Company 2' in the Admin by Request config file and make it the default config when the module gets loaded
 
     .EXAMPLE
-      PS C:\> Set-ABRConfig -Name 'Company 2' -APIKey 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx' -Region 'EU'
-      Update the config information for 'Company 2' in the Admin by Request config file with a new API key and change the region to Europe
+      PS C:\> Set-ABRConfig -Name 'Company 2' -APIKey 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx' -Region 'EU-NL'
+      Update the config information for 'Company 2' in the Admin by Request config file with a new API key and change the region to Europe (Netherlands)
 #>
 Function Set-ABRConfig
 {
@@ -54,7 +55,7 @@ Function Set-ABRConfig
     $APIKey,
 
     [Parameter(Position = 3)]
-    [ValidateSet('EU', 'US', 'UK', 'DE', 'USWest', 'Asia')]
+    [ValidateSet('EU-NL', 'US-East', 'UK', 'EU-DE', 'US-West', 'AS', 'EU', 'US')]
     [string]
     $Region,
 
