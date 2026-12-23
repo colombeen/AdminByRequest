@@ -18,19 +18,19 @@
       The starting ID you wish to receive. Can be used for incremental offload of data to your own system
 
     .PARAMETER Take
-      Maximum number of resources to return. Default is 50 to preserve bandwidth, maximum is 10000. For queries with more than 10000 records, pagination is mandatory
+      Maximum number of resources to return. Default is 50 to preserve bandwidth, maximum is 10000. For queries with more than 10000 records, pagination is mandatory. Every call counts towards the daily quota of 100000 API calls per tenant
 
     .PARAMETER Last
-      Entries are retrieved in ascending order by default. Last returns the latest X number of entries in descending order. Maximum is 10000
+      Entries are retrieved in ascending order by default. Last returns the latest X number of entries in descending order. Maximum is 10000. Take and StartId cannot be combined with Last
 
     .PARAMETER Code
       Only return entries with a certain event code; see Get-ABREventCode for a list
 
     .PARAMETER Days
-      By default, entries up to 30 days are returned, unless specied otherwise. If startdate is specified, days is not used
+      By default, entries up to 30 days are returned, unless specified otherwise. Days are calendar days, 0 only returns entries from today. If startdate is specified, days is not used
 
     .PARAMETER StartDate
-      Only return entries after the specified start date
+      Only return entries after the specified start date (the start date itself is not included)
 
     .PARAMETER EndDate
       Only return entries before and including the specified end date
@@ -49,7 +49,7 @@
 
     .EXAMPLE
       PS C:\> Get-ABREvent -UserName 'Doe John' -StartDate '2023-01-01'
-      Get all the events for user 'Doe John' starting from 2023-01-01
+      Get all the events for user 'Doe John' after 2023-01-01 (events from 2023-01-01 itself are not included)
 
 #>
 Function Get-ABREvent
@@ -98,14 +98,14 @@ Function Get-ABREvent
     [Parameter(ValueFromPipelineByPropertyName = $true, ParameterSetName = 'Computer')]
     [Parameter(ValueFromPipelineByPropertyName = $true, ParameterSetName = 'User')]
     [Alias('EventCode')]
-    [ValidateRange(1, 150)]
+    [ValidateRange(1, 999)]
     [int]
     $Code,
 
     [Parameter(ValueFromPipelineByPropertyName = $true, ParameterSetName = 'All')]
     [Parameter(ValueFromPipelineByPropertyName = $true, ParameterSetName = 'Computer')]
     [Parameter(ValueFromPipelineByPropertyName = $true, ParameterSetName = 'User')]
-    [ValidateRange(1, 10000)]
+    [ValidateRange(0, 10000)]
     [int]
     $Days,
 

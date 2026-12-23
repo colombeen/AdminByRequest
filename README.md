@@ -11,7 +11,9 @@
 ## Introduction
 
 This repository contains a full Windows PowerShell/Powershell Core module with functions that help you interact with the Admin by Request APIs.
-API information can be found on https://www.adminbyrequest.com/docs/api-overview
+API information can be found on https://docs.adminbyrequest.com/api/public-api.htm
+
+The API has a quota of 100,000 calls per day. If you go over it, the API blocks your tenant until the next business day, so avoid polling more often than you need to.
 
 ## Requirements
 
@@ -77,6 +79,10 @@ installs        uninstalls      elevatedApplications scanResults id
 {@{applicati... {}              {@{name=Microsoft... {}          123457
 {}              {}              {@{name=Microsoft... {}          123458
 ...
+
+PS C:\> # Get the audit logs that changed since the previous delta call, limited to approved requests
+PS C:\> $Delta = Get-ABRAuditlog -Delta -Status Approved
+PS C:\> Get-ABRAuditlog -Delta -DeltaTime $Delta.timeNow -Status Approved
 ```
 
 ### Events
@@ -167,6 +173,15 @@ serverSeats           : 654
 serverUsage           : 456
 serverExpiryDate      : 2025-01-01T00:00:00
 ```
+
+### Filters
+
+A few things to keep in mind when you filter audit logs, events or requests:
+
+- **-Take** and **-Last** accept up to 10,000 entries. The API returns 50 entries by default.
+- **-Last** can't be combined with **-Take** or **-StartId**.
+- **-StartDate** includes the date itself for `Get-ABRAuditlog`, but excludes it for `Get-ABREvent`. To get the events from January 1st onwards, use December 31st as the start date.
+- **-Days 0** only returns entries from today. **-Days** is ignored when you use **-StartDate**.
 
 ## ToDo
 

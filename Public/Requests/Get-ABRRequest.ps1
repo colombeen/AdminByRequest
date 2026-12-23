@@ -15,10 +15,10 @@
       The starting ID you wish to receive. Can be used for incremental offload of data to your own system
 
     .PARAMETER Take
-      Maximum number of resources to return. Default is 50 to preserve bandwidth, maximum is 1000. For queries with more than 1000 records, pagination is mandatory
+      Maximum number of resources to return. Default is 50 to preserve bandwidth, maximum is 10000. For queries with more than 10000 records, pagination is mandatory. Every call counts towards the daily quota of 100000 API calls per tenant
 
     .PARAMETER Last
-      Entries are retrieved in ascending order. Last returns the latest X number of entries in descending order. Maximum is 1000. Take and StartId cannot be combined with Last
+      Entries are retrieved in ascending order. Last returns the latest X number of entries in descending order. Maximum is 10000. Take and StartId cannot be combined with Last
 
     .PARAMETER WantScanDetails
       Use this filter, if you wish to receive detailed lists of scan results. The default is to give you the overall result only
@@ -61,12 +61,12 @@ Function Get-ABRRequest
 
     [Parameter(ValueFromPipelineByPropertyName = $true, ParameterSetName = 'Filter')]
     [Alias('Limit')]
-    [ValidateRange(1, 1000)]
+    [ValidateRange(1, 10000)]
     [int]
     $Take,
 
     [Parameter(ValueFromPipelineByPropertyName = $true, ParameterSetName = 'Filter')]
-    [ValidateRange(1, 1000)]
+    [ValidateRange(1, 10000)]
     [int]
     $Last,
 
