@@ -113,6 +113,14 @@ id        name      inventoryAvailable InventoryDate       abrClientVersion
 123456    Computer1               True 01/02/2023 00:00:00 8.0.1
 123457    Computer2               True 02/03/2023 00:00:00 8.0.1
 ...
+
+PS C:\> # Set the owner of a specific device (an existing owner is replaced)
+PS C:\> Set-ABRInventoryOwner -Id 123456 -Sid 'S-1-5-21-1111111111-2222222222-3333333333-1001' -AccountName 'jdoe' -FullName 'John Doe'
+True
+
+PS C:\> # Clear the owner of a specific device
+PS C:\> Clear-ABRInventoryOwner -ComputerName Computer1
+True
 ```
 
 ### Requests

@@ -10,7 +10,7 @@
   RootModule           = 'AdminByRequest.psm1'
 
   # Version number of this module.
-  ModuleVersion        = '1.4.0'
+  ModuleVersion        = '1.5.0'
 
   # Supported PSEditions
   CompatiblePSEditions = @('Desktop', 'Core')
@@ -75,7 +75,7 @@
     # Events
     'Get-ABREvent', 'Get-ABREventCode',
     # Inventory
-    'Get-ABRInventory', 'Remove-ABRInventory',
+    'Clear-ABRInventoryOwner', 'Get-ABRInventory', 'Remove-ABRInventory', 'Set-ABRInventoryOwner',
     # PINCode
     'Request-ABRPINCodeForElevation', 'Request-ABRPINCodeForUninstall',
     # Requests
@@ -119,6 +119,11 @@
 
       # ReleaseNotes of this module
       ReleaseNotes = '
+v1.5.0 - Add support for setting and clearing the device owner
+    - Add function Clear-ABRInventoryOwner
+    - Add function Set-ABRInventoryOwner
+    - Update private function Invoke-ABRRequest
+
 v1.4.0 - Add support for all data centers
     - Add regions UK, EU-DE, US-West and AS
     - Rename region EU to EU-NL and US to US-East (the old names are still accepted)

@@ -20,8 +20,14 @@
     .PARAMETER Timeout
       The timeout setting for retrieving data from the API
 
+    .PARAMETER ContentType
+      The content type of the body. When omitted, the default of Invoke-RestMethod is used
+
     .EXAMPLE
       PS C:\> Invoke-ABRRequest -URI '/requests' -Method 'Get' -Headers @{ status = 'Denied' }
+
+    .EXAMPLE
+      PS C:\> Invoke-ABRRequest -URI '/inventory/1234567/owner' -Method 'Post' -Body $Json -ContentType 'application/json'
 #>
 Function Invoke-ABRRequest
 {
@@ -51,7 +57,12 @@ Function Invoke-ABRRequest
     [Parameter(ValueFromPipelineByPropertyName = $true, Position = 4)]
     [ValidateNotNullOrEmpty()]
     [int32]
-    $Timeout = 0
+    $Timeout = 0,
+
+    [Parameter(ValueFromPipelineByPropertyName = $true, Position = 5)]
+    [ValidateNotNullOrEmpty()]
+    [string]
+    $ContentType
   )
 
   Process
@@ -94,6 +105,13 @@ Function Invoke-ABRRequest
     If ($PSBoundParameters.ContainsKey('Body'))
     {
       $ABR_InvokeRestMethod_Splat.Add('Body', $Body)
+    }
+    #endregion
+
+    #region Content type check
+    If ($PSBoundParameters.ContainsKey('ContentType'))
+    {
+      $ABR_InvokeRestMethod_Splat.Add('ContentType', $ContentType)
     }
     #endregion
 
