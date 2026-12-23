@@ -191,7 +191,19 @@ A few things to keep in mind when you filter audit logs, events or requests:
 - **-StartDate** includes the date itself for `Get-ABRAuditlog`, but excludes it for `Get-ABREvent`. To get the events from January 1st onwards, use December 31st as the start date.
 - **-Days 0** only returns entries from today. **-Days** is ignored when you use **-StartDate**.
 
+## Tests
+
+The [Pester](https://pester.dev) tests in the `Tests` folder cover every function. They use a fake API and a temporary config file, so you don't need an API key and your saved config isn't changed. They need Pester 5 or later; Windows ships with an older version.
+
+```powershell
+PS C:\> # Install Pester once
+PS C:\> Install-Module -Name 'Pester' -MinimumVersion 5.0 -Scope CurrentUser -Force -SkipPublisherCheck
+
+PS C:\> # Run the tests from the root of the repository
+PS C:\> Import-Module -Name 'Pester' -MinimumVersion 5.0
+PS C:\> Invoke-Pester -Path ./Tests
+```
+
 ## ToDo
 
-- I still need to create Pester tests.
 - I've tried to add pipeline support to the best of my knowledge but I haven't tested everything yet...

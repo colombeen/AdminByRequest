@@ -33,7 +33,7 @@ Function Get-ABRConfig
       Try
       {
         Import-Clixml -Path $Script:ABR_Config_Path -ErrorAction SilentlyContinue | Where-Object { $_.Name -like $Name } | ForEach-Object {
-          $_.APIKey = [System.Runtime.InteropServices.Marshal]::PtrToStringAuto([System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($_.APIKey))
+          $_.APIKey = [System.Runtime.InteropServices.Marshal]::PtrToStringBSTR([System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($_.APIKey))
           $_
         }
       }

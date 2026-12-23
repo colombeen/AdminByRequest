@@ -91,7 +91,7 @@ Function Get-ABRInventory
 
       'Computer'
       {
-        $URL += '/{0}' -f ([System.Uri]::EscapeUriString($ComputerName))
+        $URL += '/{0}' -f ([System.Uri]::EscapeDataString($ComputerName))
         Break
       }
 
