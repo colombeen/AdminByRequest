@@ -124,6 +124,9 @@ Function Get-ABREventCode
       180;Rotating admin account created
       181;Rotating admin account removed
       182;Rotating admin account logged on
+      220;Remote kill issued
+      222;Admin Session attempted in blackout period
+      223;Remote kill executed
 '@ | ConvertFrom-Csv -Delimiter ';'
   }
 
