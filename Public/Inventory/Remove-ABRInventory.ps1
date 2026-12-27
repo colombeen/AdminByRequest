@@ -24,13 +24,14 @@ Function Remove-ABRInventory
   [CmdletBinding(DefaultParameterSetName = 'Id', ConfirmImpact = 'High', SupportsShouldProcess = $true)]
   Param
   (
-    [Parameter(ValueFromPipelineByPropertyName = $true, ParameterSetName = 'Id', Position = 0)]
-    [ValidateNotNullOrEmpty()]
+    [Parameter(Mandatory = $true, ValueFromPipelineByPropertyName = $true, ParameterSetName = 'Id', Position = 0)]
+    [ValidateRange(1, 2147483647)]
     [int]
     $Id,
 
-    [Parameter(ValueFromPipelineByPropertyName = $true, ParameterSetName = 'Computer', Position = 0)]
-    [ValidateNotNullOrEmpty()]
+    [Parameter(Mandatory = $true, ValueFromPipelineByPropertyName = $true, ParameterSetName = 'Computer', Position = 0)]
+    # A name of only dots or spaces is not a computer name: '.' and '..' would be resolved away and change the target of the request
+    [ValidatePattern('[^.\s]')]
     [string]
     $ComputerName
   )
@@ -45,17 +46,14 @@ Function Remove-ABRInventory
     {
       'Id'
       {
-        If ($Id -gt 0)
-        {
-          $URL += '/{0}' -f $Id
-          $Device = 'Id {0}' -f $Id
-        }
+        $URL += '/{0}' -f $Id
+        $Device = 'Id {0}' -f $Id
         Break
       }
 
       'Computer'
       {
-        $URL += '/{0}' -f ([System.Uri]::EscapeUriString($ComputerName))
+        $URL += '/{0}' -f ([System.Uri]::EscapeDataString($ComputerName))
         $Device = 'ComputerName {0}' -f $ComputerName
         Break
       }

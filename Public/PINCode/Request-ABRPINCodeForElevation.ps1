@@ -66,7 +66,7 @@ Function Request-ABRPinCodeForElevation
 
       'Computer'
       {
-        $URL += '/{0}/pin' -f ([System.Uri]::EscapeUriString($ComputerName))
+        $URL += '/{0}/pin' -f ([System.Uri]::EscapeDataString($ComputerName))
         Break
       }
     }

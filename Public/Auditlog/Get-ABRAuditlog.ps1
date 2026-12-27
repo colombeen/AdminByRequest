@@ -190,13 +190,13 @@ Function Get-ABRAuditlog
 
       'Computer'
       {
-        $URL = '/computers/{0}/auditlog' -f ([System.Uri]::EscapeUriString($ComputerName))
+        $URL = '/computers/{0}/auditlog' -f ([System.Uri]::EscapeDataString($ComputerName))
         Break
       }
 
       'User'
       {
-        $URL = '/users/{0}/auditlog' -f ([System.Uri]::EscapeUriString($UserName))
+        $URL = '/users/{0}/auditlog' -f ([System.Uri]::EscapeDataString($UserName))
         Break
       }
 

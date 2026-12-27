@@ -32,7 +32,7 @@ Function Deny-ABRRequest
   Param
   (
     [Parameter(Mandatory = $true, ValueFromPipelineByPropertyName = $true, Position = 0)]
-    [ValidateNotNullOrEmpty()]
+    [ValidateRange(1, 2147483647)]
     [int]
     $Id,
 
@@ -49,13 +49,8 @@ Function Deny-ABRRequest
 
   Process
   {
-    $URL = '/requests'
+    $URL = '/requests/{0}' -f $Id
     $Headers = @{}
-
-    If ($Id -gt 0)
-    {
-      $URL += '/{0}' -f $Id
-    }
 
     If (-not [string]::IsNullOrEmpty($DeniedBy))
     {

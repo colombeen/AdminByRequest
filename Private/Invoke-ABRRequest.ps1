@@ -88,8 +88,11 @@ Function Invoke-ABRRequest
     }
     #endregion
 
-    #region Verbose headers
-    $Headers.GetEnumerator() | ForEach-Object { Write-Verbose -Message ('{0} => {1}' -f $_.Key, $_.Value) }
+    #region Verbose headers (never show the API key)
+    $Headers.GetEnumerator() | ForEach-Object {
+      $Value = If ($_.Key -eq 'apikey') { '********' } Else { $_.Value }
+      Write-Verbose -Message ('{0} => {1}' -f $_.Key, $Value)
+    }
     #endregion
 
     #region Splat

@@ -142,13 +142,13 @@ Function Get-ABREvent
 
       'Computer'
       {
-        $URL = '/computers/{0}/events' -f ([System.Uri]::EscapeUriString($ComputerName))
+        $URL = '/computers/{0}/events' -f ([System.Uri]::EscapeDataString($ComputerName))
         Break
       }
 
       'User'
       {
-        $URL = '/users/{0}/events' -f ([System.Uri]::EscapeUriString($UserName))
+        $URL = '/users/{0}/events' -f ([System.Uri]::EscapeDataString($UserName))
         Break
       }
     }
