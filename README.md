@@ -67,6 +67,57 @@ PS C:\> Set-ABRConnection -APIKey 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx' -Region
 
 At this point you should be able to use any of the available functions to interact with the API.
 
+### Saved configs
+
+`Set-ABRConnection` only sets the connection for the current session. If you don't want to enter the API key every time, or if you manage more than one tenant, you can save the connection information in a config file.
+
+```powershell
+PS C:\> # Save the connection information for 2 tenants and make the first one the default
+PS C:\> Add-ABRConfig -Name 'Company' -APIKey 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx' -Region 'EU-NL' -UserMail 'john.doe@company.tld' -Default
+PS C:\> Add-ABRConfig -Name 'Company 2' -APIKey 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx' -Region 'US-East'
+```
+
+The default config is loaded automatically when the module gets imported. The first config you save becomes the default, even without **-Default**.
+
+Saving or changing a config doesn't change the connection in your current session. Use `Select-ABRConfig` to load it:
+
+```powershell
+PS C:\> # Use a specific config for the rest of the session
+PS C:\> Select-ABRConfig -Name 'Company 2'
+
+PS C:\> # Switch back to the default config
+PS C:\> Select-ABRConfig
+```
+
+You can list, change and remove the saved configs:
+
+```powershell
+PS C:\> # List the saved configs without showing the API keys
+PS C:\> Get-ABRConfig | Format-Table -Property Name, Region, UserMail, Default
+
+Name      Region  UserMail             Default
+----      ------  --------             -------
+Company   EU-NL   john.doe@company.tld    True
+Company 2 US-East                        False
+
+PS C:\> # Replace the API key of a config
+PS C:\> Set-ABRConfig -Name 'Company 2' -APIKey 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+
+PS C:\> # Rename a config and make it the default
+PS C:\> Set-ABRConfig -Name 'Company 2' -NewName 'Company US' -Default
+
+PS C:\> # Remove a config
+PS C:\> Remove-ABRConfig -Name 'Company'
+```
+
+A few things to keep in mind when you use saved configs:
+
+- `Get-ABRConfig` returns the API keys in plain text, so be careful when you share its output.
+- `Set-ABRConfig` and `Remove-ABRConfig` ask for confirmation. Add **-Confirm:$false** to skip this in scripts.
+- If you remove the default config, no other config takes its place. Use `Set-ABRConfig -Name 'Company US' -Default` to choose a new one.
+- The configs are stored per user in `AdminByRequest\PowerShell\config.xml` in your local application data folder (`%LOCALAPPDATA%` on Windows).
+- On Windows the API keys in this file are encrypted, and only the same user on the same computer can read them. **On Linux and macOS they are not encrypted**, so make sure nobody else can read the file.
+
 ### Auditlog
 
 ```powershell
